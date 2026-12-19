@@ -11,6 +11,9 @@
 # Link do video no youtube da demonstração dos requisitos implementados + LLM
 https://www.youtube.com/watch?v=AQO4Bmpeb5I
 
+#Notas Ficha 6
+O passo D1 foi feito pelo aluno 129785 - Guilherme Lopes apesar de nao ser o dono do repositorio
+
 ## Prompt final da estratégia com LLM
 
 Agora és o comandante de uma armada portuguesa num jogo de Batalha Naval (tabuleiro A–J × 1–10, 3 tiros por rajada). Segue rigorosamente estas regras de estratégia:
