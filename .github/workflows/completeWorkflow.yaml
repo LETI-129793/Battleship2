@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   complete-pipeline:
@@ -63,28 +63,16 @@ jobs:
       - name: Publish Docker image
         run: docker push ${{ secrets.DOCKERHUB_USERNAME }}/battleship-game:latest
 
-      # 8. Generate documentation
+           # 8. Update GitHub Pages documentation
       - name: Generate Maven documentation
         run: mvn -B site
 
-      - name: Upload GitHub Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs
-
-  deploy-documentation:
-    needs: complete-pipeline
-    runs-on: ubuntu-latest
-
-    permissions:
-      pages: write
-      id-token: write
-
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
-    steps:
-      - name: Deploy documentation to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Update GitHub Pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/
+          if ! git diff --cached --quiet; then
+            git commit -m "Update project documentation [skip ci]"
+            git push origin main
+          fi
